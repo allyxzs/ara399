@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Chez Scheme e GMP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y chezscheme libgmp-dev
+          chezscheme --version
+          mkdir -p "$HOME/chez-bin"
+          ln -sf "$(command -v chezscheme)" "$HOME/chez-bin/chez"
+          ln -sf "$(command -v chezscheme)" "$HOME/chez-bin/scheme"
+          echo "$HOME/chez-bin" >> "$GITHUB_PATH"
+      - name: Bootstrap do Idris 2 v0.8.0 (tarball oficial)
+        run: |
+          curl -sL -o /tmp/idris2.tar.gz \
+            https://github.com/idris-lang/Idris2/archive/refs/tags/v0.8.0.tar.gz
+          mkdir -p "$HOME/idris2-ara399"
+          tar xzf /tmp/idris2.tar.gz -C "$HOME/idris2-ara399" \
+            --strip-components=1 --no-same-owner
+          cd "$HOME/idris2-ara399"
+          export PATH="$HOME/chez-bin:$PATH"
+          make bootstrap SCHEME=chez PREFIX="$HOME/idris2-ara399/prefix"
+          make install PREFIX="$HOME/idris2-ara399/prefix"
+          "$HOME/idris2-ara399/prefix/bin/idris2" --version
+      - name: Testes
+        run: |
+          chmod +x bin/ara399
+          ./bin/ara399 --version
+          sh tests/testes.sh
+      - name: Gráfico determinístico
+        run: |
+          ./bin/ara399 grafico > assets/grafico.svg
+          git diff --exit-code assets/grafico.svg
