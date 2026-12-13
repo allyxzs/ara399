@@ -1,0 +1,48 @@
+#!/bin/sh
+# ARA 399 — Tipos homotópicos e fundamentos em Idris 2.
+# Localiza o Idris 2 ($IDRIS2_BIN, ~/idris2-ara399/prefix/bin/idris2,
+# ~/.idris2/bin/idris2, ./idris2/bin/idris2 ou "idris2" do PATH) e o
+# Chez Scheme ($SCHEME, ~/chez-ara399/chez ou "chez"/"chezscheme" do
+# PATH). Na primeira execução compila src/Main.idr para build/exec/
+# (as provas são conferidas pelo verificador de tipos nessa hora);
+# nas seguintes, executa o binário já compilado.
+set -eu
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+H="${HOME:-/home/hatch}"
+if [ -n "${IDRIS2_BIN:-}" ]; then
+    IDRIS2=$IDRIS2_BIN
+elif [ -x "$H/idris2-ara399/prefix/bin/idris2" ]; then
+    IDRIS2=$H/idris2-ara399/prefix/bin/idris2
+elif [ -x /home/hatch/idris2-ara399/prefix/bin/idris2 ]; then
+    IDRIS2=/home/hatch/idris2-ara399/prefix/bin/idris2
+elif [ -x "$H/.idris2/bin/idris2" ]; then
+    IDRIS2=$H/.idris2/bin/idris2
+elif [ -x "$DIR/idris2/bin/idris2" ]; then
+    IDRIS2=$DIR/idris2/bin/idris2
+else
+    IDRIS2=idris2
+fi
+if [ -n "${SCHEME:-}" ]; then
+    CHEZ=$SCHEME
+elif [ -x "$H/chez-ara399/chez" ]; then
+    CHEZ=$H/chez-ara399/chez
+elif [ -x /home/hatch/chez-ara399/chez ]; then
+    CHEZ=/home/hatch/chez-ara399/chez
+elif command -v chez >/dev/null 2>&1; then
+    CHEZ=chez
+else
+    CHEZ=chezscheme
+fi
+# O gerador de código Chez do Idris 2 procura "chez"/"chezscheme"/
+# "scheme" no PATH; garante que o diretório do Chez encontrado esteja lá.
+case "$CHEZ" in
+    */*) PATH="$(dirname -- "$CHEZ"):${PATH:-/usr/bin:/bin}"; export PATH ;;
+esac
+EXE="$DIR/build/exec/ara399"
+if [ ! -x "$EXE" ] || [ "$DIR/src/Main.idr" -nt "$EXE" ]; then
+    mkdir -p "$DIR/build/exec"
+    (cd "$DIR" && SCHEME="$CHEZ" IDRIS2_CG=chez "$IDRIS2" \
+        --build-dir build/ttc --output-dir build/exec \
+        -o ara399 src/Main.idr)
+fi
+exec "$EXE" "$@"
