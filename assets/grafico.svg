@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400">
+<style>
+  .titulo { font: 600 21px Georgia, 'Times New Roman', serif; fill: #e8d9ae; text-anchor: middle; letter-spacing: 2px; }
+  .sub { font: 14px Georgia, serif; fill: #c9b47c; text-anchor: middle; }
+  .valor { font: 600 16px Georgia, serif; fill: #e8d9ae; text-anchor: middle; }
+  .rotulo { font: 14px Georgia, serif; fill: #c9b47c; text-anchor: middle; }
+</style>
+<rect x="0" y="0" width="820" height="400" fill="#2e1f14"/>
+<rect x="18" y="18" width="784" height="364" fill="#3a2a18" stroke="#b08d3e" stroke-width="2"/>
+<rect x="28" y="28" width="764" height="344" fill="none" stroke="#8a6d2f" stroke-width="1"/>
+<circle cx="44" cy="44" r="5" fill="#8a6d2f"/>
+<circle cx="776" cy="44" r="5" fill="#8a6d2f"/>
+<circle cx="44" cy="356" r="5" fill="#8a6d2f"/>
+<circle cx="776" cy="356" r="5" fill="#8a6d2f"/>
+<text x="410" y="66" class="titulo">ARA 399 · χ(Sⁿ) = 1 + (-1)ⁿ</text>
+<text x="410" y="92" class="sub">característica de Euler das esferas combinatórias, do f-vetor da fronteira do simplex</text>
+<line x1="70" y1="300" x2="750" y2="300" stroke="#b08d3e" stroke-width="2"/>
+  <rect x="90" y="150" width="44" height="150" fill="#b08d3e" stroke="#5e4a1c" stroke-width="1"/>
+  <text x="112" y="140" class="valor">2</text>
+  <text x="112" y="326" class="rotulo">S^0</text>
+  <rect x="162" y="294" width="44" height="6" fill="#b08d3e" stroke="#5e4a1c" stroke-width="1"/>
+  <text x="184" y="284" class="valor">0</text>
+  <text x="184" y="326" class="rotulo">S^1</text>
+  <rect x="234" y="150" width="44" height="150" fill="#b08d3e" stroke="#5e4a1c" stroke-width="1"/>
+  <text x="256" y="140" class="valor">2</text>
+  <text x="256" y="326" class="rotulo">S^2</text>
+  <rect x="306" y="294" width="44" height="6" fill="#b08d3e" stroke="#5e4a1c" stroke-width="1"/>
+  <text x="328" y="284" class="valor">0</text>
+  <text x="328" y="326" class="rotulo">S^3</text>
+  <rect x="378" y="150" width="44" height="150" fill="#b08d3e" stroke="#5e4a1c" stroke-width="1"/>
+  <text x="400" y="140" class="valor">2</text>
+  <text x="400" y="326" class="rotulo">S^4</text>
+  <rect x="450" y="294" width="44" height="6" fill="#b08d3e" stroke="#5e4a1c" stroke-width="1"/>
+  <text x="472" y="284" class="valor">0</text>
+  <text x="472" y="326" class="rotulo">S^5</text>
+  <rect x="522" y="150" width="44" height="150" fill="#b08d3e" stroke="#5e4a1c" stroke-width="1"/>
+  <text x="544" y="140" class="valor">2</text>
+  <text x="544" y="326" class="rotulo">S^6</text>
+  <rect x="594" y="294" width="44" height="6" fill="#b08d3e" stroke="#5e4a1c" stroke-width="1"/>
+  <text x="616" y="284" class="valor">0</text>
+  <text x="616" y="326" class="rotulo">S^7</text>
+  <rect x="666" y="150" width="44" height="150" fill="#b08d3e" stroke="#5e4a1c" stroke-width="1"/>
+  <text x="688" y="140" class="valor">2</text>
+  <text x="688" y="326" class="rotulo">S^8</text>
+<text x="410" y="356" class="sub">S⁰ e S² têm χ = 2; S¹ e S³, χ = 0 — a paridade da dimensão, gravada em latão.</text>
+</svg>

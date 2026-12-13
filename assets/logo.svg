@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="220" viewBox="0 0 820 220">
+  <rect width="820" height="220" fill="#241708"/>
+  <rect x="0" y="54" width="820" height="3" fill="#1c1108"/>
+  <rect x="0" y="163" width="820" height="3" fill="#1c1108"/>
+  <rect x="60" y="26" width="700" height="168" fill="#3a2a18" stroke="#b08d3e" stroke-width="2"/>
+  <rect x="70" y="36" width="680" height="148" fill="none" stroke="#8a6d2f" stroke-width="1"/>
+  <circle cx="86" cy="52" r="6" fill="#8a6d2f"/>
+  <line x1="82" y1="52" x2="90" y2="52" stroke="#3a2a18" stroke-width="2"/>
+  <circle cx="734" cy="52" r="6" fill="#8a6d2f"/>
+  <line x1="730" y1="52" x2="738" y2="52" stroke="#3a2a18" stroke-width="2"/>
+  <circle cx="86" cy="168" r="6" fill="#8a6d2f"/>
+  <line x1="82" y1="168" x2="90" y2="168" stroke="#3a2a18" stroke-width="2"/>
+  <circle cx="734" cy="168" r="6" fill="#8a6d2f"/>
+  <line x1="730" y1="168" x2="738" y2="168" stroke="#3a2a18" stroke-width="2"/>
+  <circle cx="168" cy="110" r="44" fill="none" stroke="#c9a44e" stroke-width="3"/>
+  <path d="M 168 66 A 44 44 0 0 1 212 110" fill="none" stroke="#e8d9ae" stroke-width="3"/>
+  <path d="M 212 110 l -14 -2 l 8 12 z" fill="#e8d9ae"/>
+  <circle cx="168" cy="154" r="5" fill="#e8d9ae"/>
+  <path d="M 132 128 Q 168 96 204 128" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="468" y="82" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15" letter-spacing="4" fill="#a98f57">MUSEU DA FAMÍLIA ARA · SALA DOS FUNDAMENTOS</text>
+  <text x="468" y="126" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="44" font-weight="600" letter-spacing="6" fill="#e8d9ae">ARA 399</text>
+  <text x="468" y="154" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="17" font-style="italic" fill="#c9b47c">Tipos homotópicos e fundamentos — igualdade é caminho</text>
+  <text x="468" y="178" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="12" letter-spacing="3" fill="#a98f57">ÚLTIMO OBJETO DA VITRINE · IDRIS 2</text>
+</svg>
